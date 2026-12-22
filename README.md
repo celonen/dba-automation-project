@@ -17,8 +17,16 @@ Publicera aldrig autentiseringsuppgifter, känslig information eller verkliga pe
 
 ## Log analysis
 
-Run from the project root:
+Run the demo.log from the project root:
 
 	bash scripts/analyze-demo.sh
 
 The report is saved in reports/demo-errors.txt
+
+
+Run the database.log from the project root:
+
+	bash scripts/analyze-log.sh
+
+The report is saved in reports/errors.txt
+
