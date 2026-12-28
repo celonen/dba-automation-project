@@ -9,28 +9,40 @@ Alla data, loggar och konfigurationsvärden är fiktiva. Ingen databashanterare 
 - `config/database.conf`: simulerad konfiguration.
 - `data/`: fiktiva CSV-filer för backupövningar.
 
-## Körinstruktioner
-Komplettera denna del med instruktioner för dina egna skript och playbooks under kursen.
-Kör kommandon från projektets rotkatalog om inget annat anges.
+## Instructions
 
-Publicera aldrig autentiseringsuppgifter, känslig information eller verkliga personuppgifter.
-
-## L1 - Log analysis
-
-- Run the database.log from the project root:
+### Log analysis
+Run the database.log from the project root:
 
 	bash scripts/analyze-log.sh
 
 The report is saved in reports/errors.txt
 
-- Run the demo.log from the project root:
+### Backup and configuration
+Run the configure.sh script from the project root:
+
+	bash scripts/configure.sh
+
+Generated backups are stored in backups/.
+
+### Local Ansible playbook
+Run the Ansible playbook from the root:
+
+	ansible-playbook -i ansible/inventory.yml ansible/playbook.yml
+
+The playbook creates backups/playbook-managed, sets max_connections=150 and applies directory/file permissions.	
+
+
+## L1 - Log analysis
+
+Run the demo.log from the project root:
 
 	bash scripts/analyze-demo.sh
 
 The report is saved in reports/demo-errors.txt
 
 
-## Backup and configuration
+## L2 - Backup and configuration
 
 Run from the project root:
 	
@@ -41,7 +53,7 @@ Run from the project root:
 Generated backups are stored in backups/.
 
 
-## Local Ansible demo
+## L3 - Local Ansible demo
 
 Run from the project root:
 
